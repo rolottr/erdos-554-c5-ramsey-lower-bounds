@@ -1,0 +1,5 @@
+[CPP OK] K_18 (4 colors): 0 monochromatic C_3 and 0 monochromatic C_5 (odd girth >= 7)
+[CPP OK] K_72 (5 colors): 0 monochromatic C_5 -> R_5(C_5) >= 73
+[CPP OK] K_144 (6 colors): 0 monochromatic C_5 -> R_6(C_5) >= 145
+[CPP OK] Negative control K_18 (flip (0,1) -> 1): caught C5 color 1: (0,1,3,5,11)
+CPP INDEPENDENT VERIFICATION PASSED.

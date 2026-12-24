@@ -1,0 +1,22 @@
+=== 1. Baseline Reproduction ===
+  [OK] Baseline K_4 (2 colors): Tr(A_c^3)=Tr(A_c^5)=0 (bipartite)
+  [OK] Baseline K_8 (3 colors): Tr(A_c^3)=Tr(A_c^5)=0 (bipartite)
+  [OK] Baseline K_17 (4 colors, Cay(Z_17, {+-1,+-3}) family): Tr(A_c^3)=Tr(A_c^5)=0 -> R_5(C_5)>=69
+
+=== 2. Main Witness: K_18 4-Coloring (Odd Girth 7) ===
+  [OK] Color 0: edges=38, Tr(A^3)=0, Tr(A^5)=0, exact odd girth=7
+  [OK] Color 1: edges=47, Tr(A^3)=0, Tr(A^5)=0, exact odd girth=7
+  [OK] Color 2: edges=43, Tr(A^3)=0, Tr(A^5)=0, exact odd girth=7
+  [OK] Color 3: edges=25, Tr(A^3)=0, Tr(A^5)=0, exact odd girth=7
+
+=== 3. Direct Full-Graph C_5-Free Verification of Blow-Up Witnesses ===
+  [OK] K_72 (5 colors, 2556 edges): verified 0 monochromatic C_5 -> R_5(C_5) >= 73 (beats DS1.18: 65, K_17: 69)
+  [OK] K_144 (6 colors, 10296 edges): verified 0 monochromatic C_5 -> R_6(C_5) >= 145 (beats DS1.18: 129, K_17: 137)
+
+=== 4. Negative Controls ===
+  [OK] Negative control K_18 (flip edge (0,1) -> color 1): rejected (VIOLATION: color 1 has closed 5-walks (Tr(A^5)=120))
+  [OK] Negative control K_72 (flip edge (0,1) -> color 0): rejected (VIOLATION: color 0 contains monochromatic C_5 (0, 1, 5, 2, 4))
+
+ALL CHECKS PASSED in 0.614s.
+Proved: R_4({C_3, C_5}) >= 19, R_5(C_5) >= 73, R_6(C_5) >= 145,
+        R_k(C_5) >= 4 * 2^((k-1) mod 4) * 18^floor((k-1)/4) + 1 = Omega(2.059767^k).

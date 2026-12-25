@@ -87,7 +87,7 @@ int main() {
     if (has_c3_or_c5(18, 4, m18, true, true, wit)) {
         cerr << "FAIL K_18: " << wit << "\n"; return 1;
     }
-    cout << "[CPP OK] K_18 (4 colors): 0 monochromatic C_3 and 0 monochromatic C_5 (odd girth >= 7)\n";
+    cout << "[CPP OK] K_18 (4 colors): 0 monochromatic C_3 and 0 monochromatic C_5 (odd girth >= 7) -> R_4({C_3, C_5}) >= 19\n";
 
     // Build K_4 (1-color C_5-free) and K_72 = K_18 * K_4 (5-color C_5-free)
     vector<vector<int>> m4(4, vector<int>(4, 0));
@@ -96,7 +96,7 @@ int main() {
     if (has_c3_or_c5(72, 5, m72, false, true, wit)) {
         cerr << "FAIL K_72: " << wit << "\n"; return 1;
     }
-    cout << "[CPP OK] K_72 (5 colors): 0 monochromatic C_5 -> R_5(C_5) >= 73\n";
+    cout << "[CPP OK] K_72 (5 colors): 0 monochromatic C_5 -> R_5(C_5) >= 73 (blow-up consequence; matches Boza 2026)\n";
 
     // Build K_8 (2-color C_5-free) and K_144 = K_18 * K_8 (6-color C_5-free)
     vector<vector<int>> m8(8, vector<int>(8, -1));
@@ -107,7 +107,7 @@ int main() {
     if (has_c3_or_c5(144, 6, m144, false, true, wit)) {
         cerr << "FAIL K_144: " << wit << "\n"; return 1;
     }
-    cout << "[CPP OK] K_144 (6 colors): 0 monochromatic C_5 -> R_6(C_5) >= 145\n";
+    cout << "[CPP OK] K_144 (6 colors): 0 monochromatic C_5 -> R_6(C_5) >= 145 (blow-up consequence; matches Boza 2026)\n";
 
     // Negative control: flip edge (0, 1) of K_18
     bool caught = false;

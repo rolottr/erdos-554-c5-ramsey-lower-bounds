@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """
-Standalone Python-stdlib-only deterministic verifier for Erdős Problem #554
-multicolour odd-cycle Ramsey lower bounds derived from an explicit 4-edge-colouring
-of K_18 with odd girth 7.
+Standalone Python-stdlib-only deterministic verifier for an explicit 4-edge-colouring
+of K_18 with exact odd girth 7 (establishing R_4({C_3, C_5}) >= 19) and its direct
+C_5-free lexicographic blow-ups K_72 and K_144 (related to Erdős Problem #554).
+
+Note on priority: the blow-up R_k(C_5) bounds (73, 145, ...) are not new after
+Luis Boza (Zenodo 22086832, 24 August 2026) and Steiner (arXiv:2608.02537, August 2026).
 
 Usage:
   python3 verify.py              # Full verification + baselines + negative controls
@@ -234,7 +237,7 @@ def run_verification(verbose=True):
     check_valid_coloring(m17, 17, 4)
     trace_check_odd_girth_ge_7(m17, 17, 4)
     if verbose:
-        print("  [OK] Baseline K_17 (4 colors, Cay(Z_17, {+-1,+-3}) family): Tr(A_c^3)=Tr(A_c^5)=0 -> R_5(C_5)>=69")
+        print("  [OK] Baseline K_17 (4 colors, Cay(Z_17, {+-1,+-3}) family): Tr(A_c^3)=Tr(A_c^5)=0 -> R_4({C_3, C_5}) >= 18")
 
     # 2. Main witness K_18 (4 colors, odd girth 7)
     if verbose:
@@ -264,14 +267,14 @@ def run_verification(verbose=True):
     assert N72 == 72 and K5 == 5
     verify_c5_free_full(m72, N72, K5)
     if verbose:
-        print("  [OK] K_72 (5 colors, 2556 edges): verified 0 monochromatic C_5 -> R_5(C_5) >= 73 (beats DS1.18: 65, K_17: 69)")
+        print("  [OK] K_72 (5 colors, 2556 edges): verified 0 monochromatic C_5 -> R_5(C_5) >= 73 (blow-up consequence; matches Boza 2026 Zenodo 22086832, not new)")
 
     _, _, m8 = build_c5_free_base(1)
     N144, K6, m144 = lex_blowup(mat18, 4, m8, 2)
     assert N144 == 144 and K6 == 6
     verify_c5_free_full(m144, N144, K6)
     if verbose:
-        print("  [OK] K_144 (6 colors, 10296 edges): verified 0 monochromatic C_5 -> R_6(C_5) >= 145 (beats DS1.18: 129, K_17: 137)")
+        print("  [OK] K_144 (6 colors, 10296 edges): verified 0 monochromatic C_5 -> R_6(C_5) >= 145 (blow-up consequence; matches Boza 2026 Zenodo 22086832, not new)")
 
     # 4. Negative controls (mutating a single edge breaks odd-girth-7 / C_5-free)
     if verbose:
@@ -308,8 +311,9 @@ def run_verification(verbose=True):
     dt = time.time() - t0
     if verbose:
         print(f"\nALL CHECKS PASSED in {dt:.3f}s.")
-        print(f"Proved: R_4({{C_3, C_5}}) >= 19, R_5(C_5) >= 73, R_6(C_5) >= 145,")
-        print(f"        R_k(C_5) >= 4 * 2^((k-1) mod 4) * 18^floor((k-1)/4) + 1 = Omega({18**0.25:.6f}^k).")
+        print("Verified main witness: K_18 odd-girth-7 4-coloring -> R_4({C_3, C_5}) >= 19 (improves K_17 odd-girth-7 base).")
+        print("Blow-up consequences (not new; matched/exceeded by Boza 2026 Zenodo 22086832 and asymptotically by Steiner arXiv:2608.02537):")
+        print("        R_5(C_5) >= 73, R_6(C_5) >= 145, R_k(C_5) >= 4 * 2^((k-1) mod 4) * 18^floor((k-1)/4) + 1.")
 
 
 def run_self_test():

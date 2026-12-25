@@ -1,30 +1,44 @@
 {
   "problem": "Erdos #554",
-  "title": "Improved Multicolour Ramsey Lower Bounds for C_5 via an Explicit Odd-Girth-7 4-Colouring of K_18",
-  "claim_scope": "PARTIAL (finite witnesses and improved exponential lower-bound base for R_k(C_5); Erdos #554 itself remains OPEN)",
+  "title": "Explicit Odd-Girth-7 4-Colouring of K_18 (R_4({C_3, C_5}) >= 19)",
+  "claim_scope": "PARTIAL (explicit odd-girth-7 4-colouring of K_18 establishing R_4({C_3, C_5}) >= 19; implied R_k(C_5) blow-up values are not new after Boza 2026 and Steiner 2026; Erdos #554 itself remains OPEN)",
   "witness": {
     "N": 18,
     "K": 4,
     "odd_girth_per_color": [7, 7, 7, 7],
     "edges_per_color": [38, 47, 43, 25],
-    "total_edges": 153
+    "total_edges": 153,
+    "odd_girth_ramsey_bound": {
+      "R_4({C_3,C_5})": 19
+    }
   },
-  "implied_lower_bounds": {
-    "R_4({C_3,C_5})": 19,
+  "blowup_consequences_not_new": {
+    "note": "None of these R_k(C_5) values is new: Boza (Zenodo 22086832, 24 August 2026) already states R_5 >= 73, R_6 >= 145, R_9 >= 1297, and stronger R_7 >= 297, R_8 >= 593; Steiner (arXiv:2608.02537, August 2026) claims super-exponential asymptotic growth overtaking 18^(1/4).",
     "R_5(C_5)": 73,
     "R_6(C_5)": 145,
     "R_7(C_5)": 289,
     "R_8(C_5)": 577,
     "R_9(C_5)": 1297,
     "R_10(C_5)": 2593,
-    "asymptotic_base": 2.0597671439071177,
+    "blowup_base": 2.0597671439071177,
     "formula": "R_k(C_5) >= 4 * 2^((k-1) mod 4) * 18^floor((k-1)/4) + 1 for all k >= 5"
   },
-  "prior_baselines": {
-    "Radziszowski_DS1_18_2026_R5_C5": 65,
-    "Radziszowski_DS1_18_2026_R6_C5": 129,
-    "Day_Johnson_2017_K17_base": 2.0305431848689306,
-    "Day_Johnson_2017_R5_C5": 69,
-    "Day_Johnson_2017_R6_C5": 137
+  "prior_literature": {
+    "Day_Johnson_2017_odd_girth_7_K": 17,
+    "Day_Johnson_2017_R_4_C3_C5": 18,
+    "Boza_2026_Zenodo_22086832": {
+      "url": "https://zenodo.org/records/22086832",
+      "date": "2026-08-24",
+      "R_5(C_5)": 73,
+      "R_6(C_5)": 145,
+      "R_7(C_5)": 297,
+      "R_8(C_5)": 593,
+      "R_9(C_5)": 1297
+    },
+    "Steiner_2026_arXiv_2608_02537": {
+      "url": "https://arxiv.org/abs/2608.02537",
+      "date": "2026-08",
+      "claim": "super-exponential asymptotic lower bound for R_k(C_{2l+1}) for every fixed odd cycle"
+    }
   }
 }

@@ -1,0 +1,7 @@
+{
+  "script_sha256": "619d32490a4f5ca935b5b29e373a2f500a54ed39f6288ac489408724b462112e",
+  "constants": {
+    "scale": "1000000",
+    "shift": "1/2"
+  }
+}

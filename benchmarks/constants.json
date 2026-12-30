@@ -1,0 +1,21 @@
+{
+  "script": "verify.py",
+  "script_sha256": "245dc4569f79602bd8d2fd949450d3eed45172480e1148e7a9737d756dfa2513",
+  "baseline_k3_const_den": 1244160,
+  "circ72_n": 72,
+  "circ72_deg": 8,
+  "circ72_alpha": 24,
+  "circ72_tensor_diag_num": 153,
+  "circ72_tensor_diag_den": 56,
+  "wall_a_rc5kt_exp_num": 3,
+  "wall_a_rc5kt_exp_den": 2,
+  "wall_c_pendant_prod_lb": 6,
+  "wall_c_graph_n": 144,
+  "wall_d_circ72_m2_num": 118135,
+  "wall_d_circ72_m2_den": 82944,
+  "wall_d_const_den": 16,
+  "lift_be8_omega": 8,
+  "lift_z7_omega": 14,
+  "lift_z17_maximal_clique": 34,
+  "lift_z24_2part_min_missed": 16
+}

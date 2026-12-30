@@ -1,73 +1,68 @@
-# Erdős Problem #554 — Explicit Odd-Girth-7 4-Colouring of $K_{18}$ ($R_4(\{C_3, C_5\}) \ge 19$)
+# Erdős #554 — Five-cycle Ramsey bounds and finite witnesses
 
-> **Scope & Priority Note:** This repository presents a **verified partial result** related to Erdős Problem #554: an explicit 4-edge-colouring $\mathcal{A}_{18}$ of $K_{18}$ in which every colour class has exact odd girth $7$ (no monochromatic $C_3$ or $C_5$), establishing $R_4(\{C_3, C_5\}) \ge 19$. It does **not** settle Erdős Problem #554 ($\lim_{k\to\infty} R_k(C_{2\ell+1}) / R_k(K_3) = 0$), which remains **OPEN**.
->
-> **Important priority clarification on $R_k(C_5)$:** None of the multicolour $C_5$ Ramsey lower bounds obtained by blowing up $\mathcal{A}_{18}$ ($R_5(C_5) \ge 73$, $R_6(C_5) \ge 145$, $R_7(C_5) \ge 289$, $R_8(C_5) \ge 577$, $R_9(C_5) \ge 1297$) is new. **Luis Boza**, *"New lower bounds for multicolor Ramsey numbers of the five-cycle"* (Zenodo 22086832, 24 August 2026, <https://zenodo.org/records/22086832>), already states $R_5(C_5) \ge 73$, $R_6(C_5) \ge 145$, $R_9(C_5) \ge 1297$, and strictly stronger bounds $R_7(C_5) \ge 297$ and $R_8(C_5) \ge 593$ (using colourings of $K_{16}$ and $K_{74}$). Asymptotically, **Steiner** (arXiv:2608.02537, August 2026, <https://arxiv.org/abs/2608.02537>) claims that $R_k(C_{2\ell+1})$ grows faster than any exponential for every fixed odd cycle, which overtakes any fixed exponential base such as $18^{1/4}$. The potentially new contribution of this repository is the explicit 18-vertex odd-girth-7 4-colouring $\mathcal{A}_{18}$ itself and the resulting bound $R_4(\{C_3, C_5\}) \ge 19$.
+**Nicolas Fernando Martini** · [nmartini.dev@gmail.com](mailto:nmartini.dev@gmail.com) · v0.2.0
 
-## Main Verified Witness: Odd-Girth-7 4-Colouring of $K_{18}$
+For every positive integer $k$, [`Pentagon.ramsey_five`](Pentagon.lean) proves in Lean 4 that
 
-We exhibit an explicit 4-edge-colouring $\mathcal{A}_{18}$ of the complete graph $K_{18}$ (`data/k18_og7_4col.json` and `data/k18_og7_4col.txt`) in which **every** colour class has **exact odd girth $7$** (zero monochromatic $C_3$ and zero monochromatic $C_5$, equivalently $\operatorname{Tr}(A_c^3) = \operatorname{Tr}(A_c^5) = 0$ for all $c \in \{0,1,2,3\}$):
+$$
+R_k(C_5)\le 1+10^6 k^4\prod_{j=1}^k\left(\sqrt{j+1}+\tfrac12\right).
+$$
 
-| Colour $c$ | Edges | $\operatorname{Tr}(A_c^3)$ | $\operatorname{Tr}(A_c^5)$ | Exact odd girth |
-|---:|---:|---:|---:|---:|
-| 0 | 38 | 0 | 0 | 7 |
-| 1 | 47 | 0 | 0 | 7 |
-| 2 | 43 | 0 | 0 | 7 |
-| 3 | 25 | 0 | 0 | 7 |
-| **Total** | **153** | **0** | **0** | **7** |
+**The five-cycle ratio remains open.** [Erdős #554](https://www.erdosproblems.com/554) asks whether $R_k(C_{2n+1})/R_k(K_3)\to0$ for every fixed $n\ge2$. The new upper bound has $k$-th root of order $\sqrt{k}$. Even the stronger reported triangle lower bound in [Soriano’s Note II](PRIOR_WORK.md) has a smaller base by a growing logarithmic factor. These estimates do not settle the limit.
 
-This directly establishes the odd-girth-7 Ramsey lower bound:
-$$R_4(\{C_3, C_5\}) \ge 19,$$
-improving on the $K_{17}$ ($2^4+1$) odd-girth-7 4-colouring of Day & Johnson (2017) (and the $\operatorname{Cay}(\mathbb{Z}_{17}, \{\pm 1, \pm 3\})$ circulant partition), which gives $R_4(\{C_3, C_5\}) \ge 18$.
+## What changes in v0.2.0
 
-## Blow-Up Consequences for $R_k(C_5)$ (Not New After Boza 2026 & Steiner 2026)
+The prior [five-cycle bound](Conjectures/Erdos554OddCycleRatios/Five.lean) uses the same prefactor and factors $\sqrt j+6$. Each new factor is smaller, since $\sqrt{j+1}-\sqrt j<1$. The key step in [the proof](check/proof.md) reverses the order of summation over two-step walks. This lets the second deletion use the whole active mass of its colour. `Pentagon.transpose_bound` proves the estimate, `Pentagon.palette` supplies the palette inequality and `Pentagon.pentagon_weight` combines them before the Ramsey conversion.
 
-By the lexicographic blow-up lemma (Day & Johnson 2017, Lemma 2): if $(H, \mathcal{A})$ is a $k_1$-colouring of $K_m$ with odd girth $\ge 7$ (so no colour has a closed 5-walk) and $(G, \mathcal{B})$ is a $C_5$-free $k_2$-colouring of $K_n$, then the blow-up $(H \ltimes G, \mathcal{A} * \mathcal{B})$ is a $C_5$-free $(k_1+k_2)$-colouring of $K_{mn}$ (any monochromatic $C_5$ in an outer colour projects to a closed 5-walk in $H$, which must contain a monochromatic $C_3$ or $C_5$, impossible; any monochromatic $C_5$ in an inner colour lies inside a single fibre isomorphic to $G$, also impossible).
+An elementary consequence, stated here outside Lean, is
 
-Applying this recursively with $\mathcal{A}_{18}$ ($m=18, k_1=4$) and the Bondy–Erdős $C_5$-free base colourings on $4 \cdot 2^c$ vertices ($c \in \{0,1,2,3\}$) gives, for every $k \ge 5$:
-$$R_k(C_5) \ge 4 \cdot 2^{(k-1)\bmod 4} \cdot 18^{\lfloor (k-1)/4 \rfloor} + 1 = \Omega\!\left(18^{k/4}\right) = \Omega\!\left(2.059767^k\right).$$
+$$
+\prod_{j=1}^k\left(\sqrt{j+1}+\tfrac12\right)
+\le \sqrt{(k+1)!}\,\exp(\sqrt k).
+$$
 
-The table below records what follows from $\mathcal{A}_{18}$ alongside the prior bounds of Luis Boza (2026). **None of these $R_k(C_5)$ values is new:** Boza's Zenodo note (22086832, 24 August 2026, using colourings of $K_{16}$ and $K_{74}$) already establishes the same values for $k = 5, 6, 9$ and strictly stronger values for $k = 7, 8$, and Steiner (arXiv:2608.02537, August 2026) claims super-exponential asymptotic growth for every fixed odd cycle, overtaking any exponential base such as $18^{1/4}$.
+Factor out each $\sqrt{j+1}$, use $1+x\le e^x$ and sum $1/(2\sqrt{j+1})\le\sqrt{j}-\sqrt{j-1}$.
 
-| $k$ | Day–Johnson $K_{17}$ blow-up | From $\mathcal{A}_{18}$ ($K_{18}$ blow-up) | Boza (2026, Zenodo 22086832) | Verification in this repo |
-|---:|---:|---:|---:|---|
-| 5 | 69 | 73 | 73 (prior; matched) | Direct full-graph $K_{72}$ check (0 $C_5$) + blow-up |
-| 6 | 137 | 145 | 145 (prior; matched) | Direct full-graph $K_{144}$ check (0 $C_5$) + blow-up |
-| 7 | 273 | 289 | **297** (prior; stronger) | Blow-up $K_{18} \ltimes K_{16}$ |
-| 8 | 545 | 577 | **593** (prior; stronger) | Blow-up $K_{18} \ltimes K_{32}$ |
-| 9 | 1157 | 1297 | 1297 (prior; matched) | Iterated blow-up $K_{18^2} \ltimes K_4$ |
+[Prior work](PRIOR_WORK.md) records the release-day search, credits and statement comparison. The proof adapts work by Cinna Davis and OpenAI Codex, formalized by Farzan Ahmed Hossain with Claude Code, building on the local palette method of Axenovich, Cames van Batenburg, Janzer, Michel and Rundström. The Ramsey definition uses non-induced copies. This project has no formal bridge to the upstream ratio conjectures.
 
-## Dual Independent Verification
+## Reproduce the checks
 
-1. **Pure Python stdlib verifier (`verify.py`, < 1 s, zero external dependencies):**
-   - Reproduces the $K_4$ ($k=2$), $K_8$ ($k=3$), and $\operatorname{Cay}(\mathbb{Z}_{17}, \{\pm 1, \pm 3\})$ ($k=4$) odd-girth-7 baselines.
-   - Verifies $\mathcal{A}_{18}$ via **exact integer matrix-power traces** ($\operatorname{Tr}(A_c^3) = 0$ and $\operatorname{Tr}(A_c^5) = 0$ for all $c$) AND exact BFS odd-girth $= 7$ AND bitmask simple $C_3$/$C_5$ enumeration.
-   - Materializes the full 72-vertex 5-colouring ($K_{18} \ltimes K_4$) and full 144-vertex 6-colouring ($K_{18} \ltimes K_8$) and checks directly (without relying on the blow-up lemma) that **zero** monochromatic $C_5$ exists.
-   - Runs negative controls mutating a single edge of $K_{18}$ and $K_{72}$ to confirm violations are caught (`python3 verify.py --self-test`).
-2. **Independent C++17 verifier (`verify_independent.cpp`):**
-   - Independently loads `data/k18_og7_4col.txt`, runs direct nested-loop simple-$C_3$/$C_5$ enumeration on $K_{18}$, builds $K_{72}$ and $K_{144}$ from scratch, verifies 0 monochromatic $C_5$ on both, and checks the negative control.
+On Linux with Git, Elan, Python 3.10+, GNU coreutils and a C++17 compiler, run
 
 ```sh
-python3 verify.py
-python3 verify.py --self-test
-g++ -O3 -std=c++17 verify_independent.cpp -o verify_independent && ./verify_independent
+./verify.sh
 ```
 
-## Prior Work & Credits
+The first run downloads the pinned dependencies and Mathlib cache if needed. [Lean 4.34.1](lean-toolchain) and [Mathlib v4.34.1](lake-manifest.json) are pinned. The script checks the manifest, runs both legacy verifiers and their controls, and replays the following finite certificates.
 
-- **Luis Boza (24 August 2026):** *New lower bounds for multicolor Ramsey numbers of the five-cycle*, Zenodo 22086832 (<https://zenodo.org/records/22086832>). Establishes $R_5(C_5) \ge 73$, $R_6(C_5) \ge 145$, $R_7(C_5) \ge 297$, $R_8(C_5) \ge 593$, and $R_9(C_5) \ge 1297$ using colourings of $K_{16}$ and $K_{74}$.
-- **Steiner (August 2026):** arXiv:2608.02537 (<https://arxiv.org/abs/2608.02537>). Preprint claiming that $R_k(C_{2\ell+1})$ grows faster than any exponential in $k$ for every fixed odd cycle, which overtakes any fixed exponential base such as $18^{1/4}$.
-- **Day & Johnson (2017):** *Multicolour Ramsey Numbers of Odd Cycles*, J. Combin. Theory Ser. B (arXiv:1602.07607); rooted-round-colouring construction yielding $K_{17}$ with odd girth $7$ in 4 colours ($R_4(\{C_3, C_5\}) \ge 18$) and Lemma 2 lexicographic blow-up product.
-- **Bondy & Erdős (1973):** Classical lower bound $R_k(C_{2\ell+1}) \ge \ell \cdot 2^k + 1$.
-- **Radziszowski (2026):** *Small Ramsey Numbers*, Electronic Journal of Combinatorics, Dynamic Survey DS1.18 (survey reference for classical small Ramsey numbers; predates Boza's August 2026 note).
-- **Prior EPAD / GitHub work on #554:** Juan Soriano (`juankysoriano/erdos-554-adaptive`, lower bounds on $R_k(K_3)$), `brandonyee-cs/oddcycle-ramsey` (Lean 4 formalization of the Bondy–Erdős $n \cdot 2^k + 1$ bound), `AItoBit/erdos554-lean`.
+| Packet | What is checked |
+|---|---|
+| [Weighted shells](check/proof.md) | All 806 labelled five-vertex graphs without a five-cycle, three longer cycles, two mass profiles and selected budget checks. |
+| [Tensor and lift](routes/notes.md) | Binary examples and a 19-clique across several layers of the $K_{18}$ bit lift. For all 15 nonzero layer differences, perfect matchings of incompatible pairs prevent a two-layer clique larger than 18. Python and C++ compare the full [certificate](routes/witness.txt). |
+| [Benchmarks](benchmarks/notes.md) | Exact independence number 24 for a 72-vertex circulant, rational Gram checks, a 144-vertex pendant example, scalar grids and four small lift fixtures. |
 
-## Repository Layout
+The finite checks include positive controls, planted errors and comparisons against recorded output hashes. Their scope is limited to the indicated examples. The lift supplies a clique witness without determining the maximum clique size of that lift.
 
-- `data/k18_og7_4col.json` / `data/k18_og7_4col.txt` — Explicit $18 \times 18$ 4-colouring matrix of $K_{18}$ with odd girth 7.
-- `verify.py` — Standalone Python stdlib deterministic verifier (`--self-test` included).
-- `verify_independent.cpp` — Independent C++17 simple-cycle verifier.
-- `search/tabu_search.cpp` — Reproducible C++17 bitmask conflict-edge Tabu search that discovered $\mathcal{A}_{18}$.
-- `constants.json` — Machine-readable summary of verified witness parameters, blow-up consequences, and prior literature.
-- `logs/` — Verification logs from both independent verifiers.
-- `SHA256SUMS` — SHA-256 integrity manifest.
+Finally, the script clears the local project build, rebuilds `Defs`, `Five` and `Pentagon`, checks all dependency revisions, runs `leanchecker` on those three modules and audits the 54 named definitions, lemmas and theorems with `#print axioms`. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. External dependencies are trusted at their pinned versions. [CI](.github/workflows/verify.yml) runs the same command.
+
+## Original v0.1.0 colouring
+
+The [matrix](data/k18_og7_4col.txt) gives four colour classes of exact odd girth seven, proving $R_4(\{C_3,C_5\})\ge19$. The [Python](verify.py) and [C++](verify_independent.cpp) verifiers check the 18-vertex example and its 72- and 144-vertex blow-ups. The earlier compute files and their recorded outputs are unchanged.
+
+| Colour | Edges | Odd girth |
+|---:|---:|---:|
+| 0 | 38 | 7 |
+| 1 | 47 | 7 |
+| 2 | 43 | 7 |
+| 3 | 25 | 7 |
+
+Using disjoint palettes in the Day–Johnson product, a five-cycle in an outer colour would project to a closed five-walk, excluded by odd girth. An inner-colour cycle would lie entirely in one fibre. Iterating with the Bondy–Erdős base gives $R_k(C_5)\ge4\cdot 2^{(k-1)\bmod 4}\cdot18^{\lfloor(k-1)/4\rfloor}+1$ for $k\ge5$.
+
+| $k$ | 5 | 6 | 7 | 8 | 9 |
+|---|---:|---:|---:|---:|---:|
+| From the colouring | 73 | 145 | 289 | 577 | 1297 |
+| [Boza, 2026-08-24](https://zenodo.org/records/22086832) | 73 | 145 | 297 | 593 | 1297 |
+
+Boza already matched or improved these five bounds. [Steiner’s superseding preprint](https://arxiv.org/abs/2608.02522v2) reports superexponential growth. The original verifier still cites its withdrawn predecessor.
+
+See [CITATION.cff](CITATION.cff), [LICENSE](LICENSE) and [LICENSE.external](LICENSE.external) for citation and reuse.
